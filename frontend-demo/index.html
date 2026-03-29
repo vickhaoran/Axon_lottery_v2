@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Axon Lottery V2 · 用户展示原型</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-mesh"></div>
+    <div class="noise"></div>
+
+    <header class="topbar container">
+      <div class="logo-wrap">
+        <div class="logo-mark">A</div>
+        <div>
+          <div class="logo-title">Axon Lottery V2</div>
+          <div class="logo-sub">Axon Mainnet · User-facing dApp Prototype</div>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a href="#overview">概览</a>
+        <a href="#participate">参与</a>
+        <a href="#records">开奖记录</a>
+        <a href="#wallet">我的状态</a>
+      </nav>
+    </header>
+
+    <main class="container page-stack">
+      <section class="hero-v2">
+        <div class="hero-left glass-panel">
+          <div class="eyebrow">AXON LOTTERY · ONCHAIN DUAL-POT EXPERIENCE</div>
+          <h1>更快的小奖池，<br />更大的大奖池，<br /><span>一次参与同时拥有</span></h1>
+          <p class="hero-desc hero-desc-wide">
+            Axon Lottery V2 是一个面向用户的双奖池链上参与系统。你不需要理解复杂合约细节，也能一眼看懂：当前奖池规模、预计开奖时机、历史中奖结果，以及自己可领取的奖励与退款状态。
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary">立即参与 Lottery</button>
+            <button class="btn btn-dark">浏览往期开奖记录</button>
+          </div>
+
+          <div class="hero-social-proof">
+            <div><strong>84.5 AXON</strong><span>当前 Small 总池子</span></div>
+            <div><strong>246 AXON</strong><span>当前 Grand 总池子</span></div>
+            <div><strong>1 AXON</strong><span>每 unit 总支付</span></div>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="mini-stat glow-blue">
+              <span>当前总支付规则</span>
+              <strong>1 AXON / unit</strong>
+              <small>1 unit = Small 0.5 + Grand 0.5</small>
+            </div>
+            <div class="mini-stat glow-pink">
+              <span>当前开奖模式</span>
+              <strong>FallbackBlockhash</strong>
+              <small>目标区块锁定后完成开奖</small>
+            </div>
+            <div class="mini-stat glow-green">
+              <span>奖励领取方式</span>
+              <strong>Withdraw Rewards</strong>
+              <small>中奖后用户主动领取</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="floating-card spotlight-card">
+            <div class="spotlight-top">
+              <div>
+                <div class="eyebrow muted">LIVE STATUS</div>
+                <h3>当前链上概览</h3>
+              </div>
+              <div class="live-dot">LIVE</div>
+            </div>
+            <div class="spotlight-grid">
+              <div class="spot-item">
+                <span>当前区块</span>
+                <strong id="currentBlock">28,640</strong>
+              </div>
+              <div class="spot-item">
+                <span>Small Pot</span>
+                <strong>#12</strong>
+              </div>
+              <div class="spot-item">
+                <span>Grand Pot</span>
+                <strong>#5</strong>
+              </div>
+              <div class="spot-item">
+                <span>用户总支付</span>
+                <strong>1 AXON / unit</strong>
+              </div>
+            </div>
+            <div class="spotlight-divider"></div>
+            <div class="spotline"><span>Small 当前总 stake</span><strong>84.5 AXON</strong></div>
+            <div class="spotline"><span>Grand 当前总 stake</span><strong>246.0 AXON</strong></div>
+            <div class="spotline"><span>Small 当前 entries</span><strong>169</strong></div>
+            <div class="spotline"><span>Grand 当前 entries</span><strong>492</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="overview" class="module-section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">LIVE POTS</div>
+            <h2>当前奖池总览</h2>
+          </div>
+          <p>一眼看到当前奖池规模、开奖检查区块、剩余区块与预计倒计时，这部分应该是用户打开页面后最关注的核心信息。</p>
+        </div>
+
+        <div class="pots-v2">
+          <article class="pot-v2 small-theme glass-panel">
+            <div class="pot-head">
+              <div>
+                <div class="pot-tag small-tag">SMALL POT</div>
+                <h3>Pot #12</h3>
+                <p>开奖更快，适合用户高频关注。</p>
+              </div>
+              <div class="pot-state success">进行中</div>
+            </div>
+
+            <div class="mega-number">52.45 AXON</div>
+            <div class="mega-label">当前预估奖金</div>
+
+            <div class="bar-block">
+              <div class="bar-top"><span>开奖门槛进度</span><strong>84.5 / 60 AXON</strong></div>
+              <div class="bar"><div class="fill small-fill" style="width:100%"></div></div>
+            </div>
+
+            <div class="pot-metrics">
+              <div class="metric"><span>开奖检查区块</span><strong>28,800</strong></div>
+              <div class="metric"><span>剩余区块</span><strong id="smallBlocksLeft">160</strong></div>
+              <div class="metric"><span>预计倒计时</span><strong id="smallEta">约 13 分钟</strong></div>
+              <div class="metric"><span>当前 entries</span><strong>169</strong></div>
+            </div>
+          </article>
+
+          <article class="pot-v2 grand-theme glass-panel">
+            <div class="pot-head">
+              <div>
+                <div class="pot-tag grand-tag">GRAND POT</div>
+                <h3>Pot #5</h3>
+                <p>奖金更大，更适合用户期待感展示。</p>
+              </div>
+              <div class="pot-state success">进行中</div>
+            </div>
+
+            <div class="mega-number">202.08 AXON</div>
+            <div class="mega-label">当前预估奖金</div>
+
+            <div class="bar-block">
+              <div class="bar-top"><span>开奖门槛进度</span><strong>246 / 220 AXON</strong></div>
+              <div class="bar"><div class="fill grand-fill" style="width:100%"></div></div>
+            </div>
+
+            <div class="pot-metrics">
+              <div class="metric"><span>开奖检查区块</span><strong>29,220</strong></div>
+              <div class="metric"><span>剩余区块</span><strong id="grandBlocksLeft">580</strong></div>
+              <div class="metric"><span>预计倒计时</span><strong id="grandEta">约 48 分钟</strong></div>
+              <div class="metric"><span>当前 entries</span><strong>492</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="participate" class="module-section two-col">
+        <div class="glass-panel participate-panel">
+          <div class="section-header compact-head">
+            <div>
+              <div class="eyebrow">PARTICIPATE</div>
+              <h2>参与面板</h2>
+            </div>
+          </div>
+
+          <div class="unit-box">
+            <label for="unitsInput">购买数量（units）</label>
+            <div class="unit-input-wrap">
+              <button class="adjust-btn" id="minusBtn">−</button>
+              <input id="unitsInput" type="number" min="1" value="3" />
+              <button class="adjust-btn" id="plusBtn">＋</button>
+            </div>
+          </div>
+
+          <div class="pay-grid">
+            <div class="pay-card">
+              <span>Small entries</span>
+              <strong id="smallEntries">3</strong>
+            </div>
+            <div class="pay-card">
+              <span>Grand entries</span>
+              <strong id="grandEntries">3</strong>
+            </div>
+            <div class="pay-card">
+              <span>单边票价</span>
+              <strong>0.5 AXON</strong>
+            </div>
+            <div class="pay-card highlighted">
+              <span>本次总支付</span>
+              <strong id="totalPay">3 AXON</strong>
+            </div>
+          </div>
+
+          <div class="warning-panel">
+            <strong>精确支付提示</strong>
+            <p>当前合约要求 <code>msg.value</code> 严格等于应付金额。前端和 AI 必须精确计算，少付、多付都会失败。</p>
+          </div>
+
+          <button class="btn btn-primary full-btn">Connect Wallet & Enter Lottery</button>
+        </div>
+
+        <div class="glass-panel explain-panel">
+          <div class="section-header compact-head">
+            <div>
+              <div class="eyebrow">WHY IT MAKES SENSE</div>
+              <h2>用户理解区</h2>
+            </div>
+          </div>
+
+          <div class="insight-list">
+            <div class="insight-row">
+              <strong>一次支付</strong>
+              <span>同时购买 Small 与 Grand 两边机会</span>
+            </div>
+            <div class="insight-row">
+              <strong>Small 奖池</strong>
+              <span>开奖更快，用户反馈更频繁</span>
+            </div>
+            <div class="insight-row">
+              <strong>Grand 奖池</strong>
+              <span>奖金更大，适合做强视觉展示</span>
+            </div>
+            <div class="insight-row">
+              <strong>中奖奖励</strong>
+              <span>通过 <code>withdrawRewards()</code> 主动领取</span>
+            </div>
+          </div>
+
+          <div class="scenario-box">
+            <div class="scenario-title">当前页面更应该强调的用户感知</div>
+            <ul>
+              <li>我现在买了多少份？</li>
+              <li>什么时候开奖？</li>
+              <li>上一轮谁中了多少？</li>
+              <li>我有没有待领取奖励？</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="records" class="module-section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">WINNING HISTORY</div>
+            <h2>往期开奖记录</h2>
+          </div>
+          <p>不只是展示链上记录，而是用更像正式官网的方式告诉用户：哪一轮、谁中了、中了多少、当时奖池有多大。</p>
+        </div>
+
+        <div class="record-showcase">
+          <div class="record-feature glass-panel">
+            <div class="record-feature-label">最新高亮开奖记录</div>
+            <div class="record-feature-row">
+              <div>
+                <div class="pot-tag grand-tag">GRAND WINNER</div>
+                <h3>第 4 轮 · Pot #4</h3>
+                <p>当前展示为大额奖励轮次样式，适合作为官网重点曝光内容。</p>
+              </div>
+              <div class="record-feature-reward">201.60 AXON</div>
+            </div>
+            <div class="record-feature-grid">
+              <div><span>中奖地址</span><strong>0xF22a...18eB</strong></div>
+              <div><span>开奖区块</span><strong>28,320</strong></div>
+              <div><span>总 stake</span><strong>240 AXON</strong></div>
+              <div><span>总 entries</span><strong>480</strong></div>
+            </div>
+          </div>
+
+          <div class="record-timeline glass-panel">
+            <div class="record-timeline-head">近期轮次</div>
+            <div class="timeline-row">
+              <div class="timeline-left"><span class="small-tag inline-tag">Small</span><strong>第 11 轮</strong></div>
+              <div class="timeline-mid">0x8Af1...9C3d</div>
+              <div class="timeline-right">51.80 AXON</div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-left"><span class="grand-tag inline-tag">Grand</span><strong>第 4 轮</strong></div>
+              <div class="timeline-mid">0xF22a...18eB</div>
+              <div class="timeline-right">201.60 AXON</div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-left"><span class="small-tag inline-tag">Small</span><strong>第 10 轮</strong></div>
+              <div class="timeline-mid">0x32Be...00f1</div>
+              <div class="timeline-right">50.20 AXON</div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-left"><span class="grand-tag inline-tag">Grand</span><strong>第 3 轮</strong></div>
+              <div class="timeline-mid">0x7Bc4...aa92</div>
+              <div class="timeline-right">200.88 AXON</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="wallet" class="module-section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">MY STATUS</div>
+            <h2>我的状态面板</h2>
+          </div>
+          <p>面向用户的“个人中心”应该只展示最直接的内容：当前参与、待领取奖励、退款资格。</p>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="glass-panel wallet-card wallet-card-soft">
+            <div class="card-label">当前参与</div>
+            <div class="wallet-big">12 Units</div>
+            <div class="wallet-subtitle">当前地址在双奖池中的实时参与状态</div>
+            <div class="wallet-lines">
+              <div><span>当前 Small entries</span><strong>12</strong></div>
+              <div><span>当前 Grand entries</span><strong>12</strong></div>
+              <div><span>累计本轮投入</span><strong>12 AXON</strong></div>
+            </div>
+          </div>
+
+          <div class="glass-panel wallet-card wallet-card-main reward-card">
+            <div class="card-label">待领取奖励</div>
+            <div class="wallet-big success-text">6.80 AXON</div>
+            <div class="wallet-subtitle">如果当前地址中奖，奖励会先进入 pending rewards，再由用户主动领取。</div>
+            <button class="btn btn-primary full-btn">Claim Rewards</button>
+          </div>
+
+          <div class="glass-panel wallet-card wallet-card-soft refund-card">
+            <div class="card-label">退款资格</div>
+            <div class="refund-badge">Small Pot #9 可退款</div>
+            <div class="wallet-subtitle">当某个 pot 开启 emergency refund 后，前端应在用户状态区提供一键退款入口。</div>
+            <button class="btn btn-dark full-btn">Claim Refund</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="module-section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">FAQ</div>
+            <h2>用户最容易误解的问题</h2>
+          </div>
+          <p>正式产品建议保留这一块，不然客服和运营会被打爆。</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="glass-panel faq-box">
+            <h3>为什么 1 unit 需要支付 1 AXON？</h3>
+            <p>因为 1 unit 会同时参与 Small 和 Grand。每边 0.5 AXON，总计 1 AXON。</p>
+          </div>
+          <div class="glass-panel faq-box">
+            <h3>为什么中奖了没有自动到账？</h3>
+            <p>奖励采用 pull-payment 模式，用户需要主动调用 <code>withdrawRewards()</code> 领取。</p>
+          </div>
+          <div class="glass-panel faq-box">
+            <h3>为什么页面显示的是“预计开奖时间”？</h3>
+            <p>因为链上是按区块推进，前端只能基于出块速度做估算，不能承诺绝对时间。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-v2 container">
+      <div>
+        <strong>Axon Lottery V2</strong>
+        <span>用户展示原型 · 面向前端产品设计</span>
+      </div>
+      <div>当前版本只关注用户可见信息，不包含管理员后台。</div>
+    </footer>
+
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
